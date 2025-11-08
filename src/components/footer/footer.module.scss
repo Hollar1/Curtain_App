@@ -1,0 +1,106 @@
+@import "../../index.scss";
+.container {
+  background-color: white !important;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .wrapper {
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 30px;
+    .sec_01 {
+      width: 100%;
+      display: grid;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      &:first-child {
+        text-align: center;
+        p {
+          @include __text;
+        }
+        div {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 20px;
+          p {
+            @include __text;
+            text-decoration: underline 2px gray;
+          }
+        }
+      }
+      &:last-child {
+        display: flex;
+        gap: 30px;
+      }
+    } // .sec_01
+
+    .sec_02 {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      font-size: 20px;
+      .a {
+        color: map-get($colors, __primary);
+        &:visited {
+          color: map-get($colors, __primary);
+        }
+      }
+    }
+  } //wrapper
+}
+
+@include __screen("tablet") {
+  .container {
+    .wrapper {
+      .sec_01 {
+      }
+    }
+  }
+}
+@include __screen("desktop") {
+  .container {
+    .wrapper {
+      max-width: 1300px;
+      grid-template-columns: repeat(2, 1fr);
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      .sec_01 {
+        &:first-child {
+          p {
+            font-size: 20px;
+          }
+          div {
+            p {
+              font-size: 20px;
+
+              &:hover {
+                text-decoration: underline 3px map-get($colors, __secondary);
+                cursor: pointer;
+                transition: all 0.5s linear;
+                transform: scale(1.1);
+                margin: 0px 20px;
+              }
+            }
+          }
+        }
+      }
+      .sec_02 {
+        .a {
+          font-size: 35px;
+          transition: all 0.5s linear;
+          &:hover {
+            transform: scale(1.2);
+          }
+        }
+      }
+    }
+  }
+}

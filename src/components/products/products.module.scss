@@ -1,0 +1,87 @@
+@import "../../index.scss";
+
+.container {
+  width: 100%;
+  padding: 10px;
+  h3 {
+    @include __header_mobile;
+  }
+  .wrapper {
+    width: 100%;
+    margin-top: 6px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    > div {
+      @include __boxShadow;
+      border-radius: 8px;
+      img {
+        width: 100%;
+        height: 100px;
+        border-radius: 8px 8px 0px 0px;
+      } //image
+      div {
+        padding: 5px;
+        strong {
+          font-family: inter;
+          font-size: 15px;
+          font-weight: 500;
+          color: map-get($colors, __text-dark);
+        } //strong
+        p {
+          font-family: inter;
+          font-size: 15px;
+          color: map-get($colors, __secondary);
+        } //p
+        button {
+          height: 30px;
+          font-size: 14px;
+        } //button
+      } //div
+    } //div
+  } // wrapper
+} // container
+
+@include __screen("tablet") {
+  .container {
+    .wrapper {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+@include __screen("desktop") {
+  .container {
+    h3 {
+      @include __header_desktop;
+    }
+    padding: 35px;
+    .wrapper {
+      grid-template-columns: repeat(5, 1fr);
+      > div {
+        margin: 8px;
+        &:hover {
+          border: solid 2px map-get($colors, __primary);
+          cursor: pointer;
+        }
+        img {
+          height: 130px;
+        }
+        div {
+          padding: 5px;
+          strong {
+            font-size: 18px;
+          } //strong
+          p {
+            font-size: 17px;
+          } //p
+          button {
+            &:hover {
+              background-color: map-get($colors, __hover);
+            }
+          } //button
+        } //div
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+@import "../../index.scss";
+
+.container {
+  background-color: map-get($colors, __background-light);
+  // padding-bottom: 50px;
+  .navBar {
+  } //navBar
+  .hero {
+    margin-top: 55px;
+  } //hero
+} //container

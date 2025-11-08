@@ -1,0 +1,115 @@
+@import "../../index.scss";
+
+.container {
+  height: 100%;
+  width: 100%;
+  min-height: 100vh;
+  background-color: map-get($colors, __background-light);
+  padding-bottom: 30px;
+  .wrapper {
+    width: 100%;
+    padding: 10px;
+    margin-top: 55px;
+    display: grid;
+    align-items: center;
+    gap: 10px;
+    h3 {
+      font-family: inter;
+      font-size: 18px;
+      margin-top: 15px;
+    }
+    .div {
+      width: 100%;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      div {
+        width: 100%;
+        display: flex;
+        gap: 15px;
+        label {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          font-family: inter;
+          font-weight: 500;
+          color: rgb(80, 79, 79);
+          font-size: 15px;
+          input {
+            width: 100%;
+            height: 35px;
+            background-color: #fbfaf9;
+            border: solid gray 1px;
+            border-radius: 8px;
+            margin-top: 1px;
+            padding-inline-start: 10px;
+            font-size: 17px;
+            outline: none;
+            &:focus {
+              border: solid 1.5px map-get($colors, __primary);
+            }
+          } //input
+          textarea {
+            width: 100%;
+            height: 120px;
+            background-color: #fbfaf9;
+            border: solid gray 1px;
+            border-radius: 8px;
+            margin-top: 3px;
+            font-size: 15px;
+            outline: none;
+            padding: 5px;
+            &:focus {
+              border: solid 1.5px map-get($colors, __primary);
+            }
+          }
+        } //label
+      } //div
+    } //section
+  } //wrapper
+  > .btn_div {
+    width: 100% !important;
+    margin-top: 15px;
+    padding: 0% 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+} //container
+
+@include __screen("tablet") {
+  .container {
+    .wrapper {
+      max-width: 450px;
+      margin-left: auto;
+      margin-right: auto;
+      .div {
+      }
+    }
+    .btn_div {
+      max-width: 450px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+@include __screen("desktop") {
+  .container {
+    .wrapper {
+      padding-top: 30px;
+      max-width: 550px;
+      margin-left: auto;
+      margin-right: auto;
+      grid-template-rows: "" "" "";
+
+      .div {
+      }
+    }
+    .btn_div {
+      max-width: 550px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}

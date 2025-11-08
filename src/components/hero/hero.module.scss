@@ -1,0 +1,79 @@
+@import "../../index.scss";
+.container {
+  width: 100%;
+  .wrapper {
+    width: 100%;
+    height: 200px;
+    background-image: url("../../assets/images/general/hero_image.jpeg");
+    background-position: center;
+    background-size: 100% 100%;
+    position: relative;
+
+    > div {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      h1 {
+        font-family: roboto;
+        color: white;
+      }
+      p {
+        color: map-get($colors, __text-light);
+        font-size: 15px;
+        font-family: roboto;
+        font-weight: 500;
+      }
+      > div {
+        width: 40%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    } // div
+  } // wrapper
+
+} //container
+
+//  @MEDIA QUERY TABLET
+@include __screen("tablet") {
+  .container {
+    .wrapper {
+      height: 250px;
+
+      > div {
+        p {
+          font-size: 17px;
+        }
+        div {
+          margin-top: 10px;
+        }
+      }
+    }
+  }
+}
+//  @MEDIA QUERY DESKTOP
+@include __screen("desktop") {
+  .container {
+    .wrapper {
+      height: 300px;
+      > div {
+        h1 {
+          font-size: 35px;
+        }
+        p {
+          font-size: 20px;
+        }
+        div {
+          margin-top: 10px;
+        }
+      }
+    }
+  }
+}

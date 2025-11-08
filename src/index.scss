@@ -1,0 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  box-sizing: border-box;
+  padding: 0%;
+  margin: 0%;
+  // background-color: #f8f4f0;
+}
+
+input {
+  &:-webkit-autofill {
+    -webkit-text-fill-color: white;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+$colors: (
+  __primary: #0f4c5c,
+  __hover: #0e667b,
+  __secondary_hover: #d2b48c,
+  __secondary: #af9470,
+  __background-light: #f8f4f0,
+  __background-dark: #1a1816,
+  __text-dark: #3a3939,
+  __text-light: #fffefd,
+  __off-white: #faf8f6,
+);
+
+@mixin __boxShadow {
+  box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.3), 0px 0px 3px rgba(0, 0, 0, 0.3);
+}
+
+@mixin __header_mobile {
+  font-family: inter;
+  font-size: 16px;
+}
+
+@mixin __header_tablet {
+  font-family: inter;
+  font-size: 18px !important;
+}
+
+@mixin __header_desktop {
+  font-family: roboto;
+  font-size: 25px !important;
+}
+
+@mixin __text {
+  font-family: inter;
+  font-size: 15px;
+  font-weight: 400;
+  color: map-get($colors, __text-dark);
+  line-height: 25px;
+}
+
+@mixin __screen($device) {
+  @if $device == "mobile" {
+    @media (min-width: 0px) and (max-width: 425px) {
+      @content;
+    }
+  } @else if $device == "tablet" {
+    @media (min-width: 426px) and (max-width: 768px) {
+      @content;
+    }
+  } @else if $device == "desktop" {
+    @media (min-width: 769px) {
+      @content;
+    }
+  }
+}
+
+

@@ -1,0 +1,126 @@
+@import "../../index.scss";
+.container {
+  background-color: map-get($colors, __background-light);
+  height: 100%;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .wrapper {
+    padding: 0% 10px;
+    .sec_01 {
+      padding-top: 65px;
+      figure {
+        width: 100%;
+        display: grid;
+        .img {
+          width: 100%;
+          border-radius: 8px;
+          height: 200px;
+        }
+        figcaption {
+          width: 100%;
+          display: grid;
+          gap: 10px;
+          font-family: roboto;
+          strong {
+            margin-top: 15px;
+            font-size: 17px;
+          } //strong
+          b {
+            font-size: 16px;
+            color: map-get($colors, __primary);
+          } //b
+          .color_div {
+            width: 100%;
+            display: flex;
+            gap: 10px;
+            button {
+              width: 65%;
+              font-size: 15px;
+            }
+          } // .color_div
+          .btn_div {
+            margin-top: 15px;
+          }
+          .selected_color {
+            background-color: map-get($colors, __secondary);
+            color: white;
+          }
+          h3 {
+            margin-top: 10px;
+            margin-bottom: -10px;
+          } //h3
+          p {
+            @include __text;
+          } //p
+        } //figcaption
+      } //figure
+    } //.sec_01
+  } //wrapper
+} //container
+
+@include __screen("tablet") {
+  .container {
+    .wrapper {
+      .sec_01 {
+        figure {
+          figcaption {
+            strong {
+              font-size: 18px;
+            }
+            b {
+              font-size: 18px;
+            }
+            .color_div {
+              button {
+                max-width: 90px;
+                height: 30px;
+              } //btn
+            } //color_div
+          } //figcaption
+        } //figure
+      } //sec_01
+    } //wrapper
+  } //container
+} //tablet
+
+@include __screen("desktop") {
+  .container {
+    .wrapper {
+      max-width: 800px;
+      .sec_01 {
+        figure {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 30px;
+          .img {
+            margin-top: 15px;
+            height: 340px;
+          }
+          figcaption {
+            strong {
+              font-size: 20px;
+            }
+            b {
+              font-size: 20px;
+            }
+            .color_div {
+              button {
+                max-width: 90px;
+                height: 35px;
+                font-size: 18px;
+              } //btn
+            } //color_div
+            h3 {
+              font-size: 20px;
+            }
+            p {
+              font-size: 18px;
+            }
+          } //figcaption
+        } //figure
+      } //sec_01
+    } //wrapper
+  } //container
+} //tablet
