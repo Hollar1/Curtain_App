@@ -10,22 +10,19 @@ import { useNavigate } from "react-router-dom";
 function Cart() {
   const navigate = useNavigate();
   const { cart, handleRemoveFromCart } = useCartContext([]);
-  console.log(cart);
 
   const sum = cart.reduce(
     (acc, curr) => acc + Number(curr.items_price || 0),
     0
   );
 
-  console.log(sum);
-
   const delivery_charge = Number((5 * sum) / 100);
-  console.log("This is delivery charge", delivery_charge);
+
   const total_price = Number(sum) + Number(delivery_charge);
-  console.log("this is total price", total_price);
+
   return (
     <div className={styles.container}>
-      <NavBar />
+      <NavBar pageHeader={"My Cart"} />
       <div className={styles.wrapper}>
         {cart.length === 0 ? (
           <div className={styles.empty_cart}>
@@ -63,7 +60,7 @@ function Cart() {
                 </div>
 
                 <div>
-                  <button onClick={() => handleRemoveFromCart(item)}>
+                  <button onClick={() => handleRemoveFromCart(item.order_id)}>
                     Remove
                   </button>
                   <strong>
@@ -89,7 +86,7 @@ function Cart() {
                 </strong>
 
                 <div className={styles.btn_div}>
-                  <Button children={"Checkout"} />
+                  <Button children={"Checkout"} onClick={()=>navigate("/customer-details")}/>
                 </div>
               </section>
             )}

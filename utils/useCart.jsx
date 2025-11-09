@@ -4,13 +4,13 @@ export const CartContext = createContext();
 
 export const CartContextProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
-
+  console.log(cart);
   const handleAddToCart = (item) => {
     setCart((prev) => [...prev, item]);
   };
-  const handleRemoveFromCart = (item) => {
-    const exit = cart.find((product) => product === item); // i don't have id so i will use fide to search for the one i want to delete
-    setCart((prev) => prev.filter((item) => item !== exit));
+  const handleRemoveFromCart = (order_id) => {
+    // const exit = cart.find((product) => product === item);
+    setCart((prev) => prev.filter((item) => item.order_id !== order_id));
   };
   return (
     <CartContext.Provider

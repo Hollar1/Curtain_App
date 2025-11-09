@@ -10,8 +10,11 @@ import { CiWarning } from "react-icons/ci";
 import Button, { Sec_Button } from "../../components/button/Button";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { IoReturnUpBackOutline } from "react-icons/io5";
+import ShortUniqueId from "short-unique-id";
 
+const uid = new ShortUniqueId({ length: 50 }); // optional length
+
+import { IoReturnUpBackOutline } from "react-icons/io5";
 
 function MakeOrder() {
   const { cart } = useCartContext([]);
@@ -46,6 +49,7 @@ function MakeOrder() {
     pillowWidth: "",
     items_price: "",
     deliveryCharge: "",
+    order_id: "",
   });
 
   const handleChange = (e) => {
@@ -91,10 +95,14 @@ function MakeOrder() {
       blackoutPrice,
     ].reduce((acc, curr) => acc + curr, 0);
     setItems_price(sub_price);
+
+    // const order_id = uid.rnd();
+
     setOrderDetails((prev) => ({
       ...prev,
       items_price: sub_price,
       deliveryCharge: deliveryCharge,
+      // order_id: order_id,
     }));
   };
 
@@ -107,6 +115,19 @@ function MakeOrder() {
     orderDetails.curtain_width,
     orderDetails.black_out,
   ]);
+
+const handleAdd = () => {
+  const order_id = uid.rnd();
+
+  const updated = {
+    ...orderDetails,
+    order_id,
+  };
+
+  setOrderDetails(updated);
+  handleAddToCart(updated);
+};
+
 
   return (
     <div className={styles.container}>
@@ -521,7 +542,6 @@ function MakeOrder() {
               <header>
                 <div>
                   <img src={findProduct.pictures[0]} alt="material" />
-           
                 </div>
                 <p>
                   {orderDetails.material_name}{" "}
@@ -571,13 +591,13 @@ function MakeOrder() {
             <div className={styles.btn_div}>
               <Sec_Button
                 disabled={!orderDetails.items_price}
-                onClick={() => handleAddToCart(orderDetails)}
+                onClick={handleAdd}
                 children={"Add to Cart"}
               />
               <Button
                 disabled={!orderDetails.items_price}
                 children={"Checkout"}
-                onClick={() => navigate("/customer-details")}
+                onClick={() => navigate("/cart")}
               />
             </div>
           </section>
